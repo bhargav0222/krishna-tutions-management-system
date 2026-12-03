@@ -1,0 +1,18 @@
+# Logs & Build Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Never accidentally commit environment, credentials, keystores, or binaries
+.env
+.env.*
+*.keystore
+*.jks
+*.apk
+*.aab
+*.db
+*.sqlite
+node_modules/
+dist/
