@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540" role="img" aria-label="Offline-First Mutation and Persistent Queue Sync Flow">
+  <defs>
+    <style>
+      .h1 { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 800; font-size: 18px; fill: #FFFFFF; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 500; font-size: 12px; fill: #94A3B8; }
+      .box-t { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 13px; fill: #0F172A; }
+      .box-b { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 400; font-size: 11px; fill: #334155; }
+      .mono { font-family: 'Consolas', monospace; font-size: 10.5px; fill: #1E293B; }
+      .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 11px; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706" />
+    </marker>
+  </defs>
+
+  <rect width="1100" height="540" fill="#F8FAFC" rx="16" />
+  <rect x="24" y="20" width="1052" height="60" rx="12" fill="#0F172A" />
+  <text x="44" y="47" class="h1">Offline-First Mutation Lifecycle &amp; Persistent FIFO Sync Queue</text>
+  <text x="44" y="67" class="sub">Zero-Loss Architecture: Instantaneous Local UI Updates (&lt;2ms) + Cloud Confirmation Spinners + Reconnect Auto-Drain</text>
+
+  <!-- Step 1: User Action -->
+  <rect x="30" y="112" width="210" height="110" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="1.5" />
+  <rect x="30" y="112" width="210" height="28" rx="10" fill="#E2E8F0" />
+  <text x="135" y="130" text-anchor="middle" class="box-t">1. User Mutation</text>
+  <text x="44" y="158" class="box-b">Add/Delete Call, Fee Receipt,</text>
+  <text x="44" y="174" class="box-b">Attendance Toggle, Study Log</text>
+  <text x="44" y="196" class="mono">UI triggers Loader2 spinner</text>
+  <text x="44" y="211" class="mono">&amp; disables duplicate clicks</text>
+
+  <line x1="240" y1="167" x2="282" y2="167" stroke="#334155" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Step 2: Immediate Dexie Write -->
+  <rect x="290" y="112" width="230" height="110" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" />
+  <rect x="290" y="112" width="230" height="28" rx="10" fill="#DBEAFE" />
+  <text x="405" y="130" text-anchor="middle" class="box-t" fill="#1E40AF">2. Instant IndexedDB Write</text>
+  <text x="304" y="158" class="box-b">Mutates local Dexie table first</text>
+  <text x="304" y="174" class="box-b">useLiveQuery() re-renders screen</text>
+  <text x="304" y="196" class="mono" fill="#1D4ED8">Latency: &lt; 2ms local commit</text>
+  <text x="304" y="211" class="mono" fill="#1D4ED8">Calls executeWithCloudSync()</text>
+
+  <line x1="520" y1="167" x2="564" y2="167" stroke="#334155" stroke-width="2" marker-end="url(#arr)" />
+
+  <!-- Step 3: Connectivity Decision -->
+  <polygon points="680,104 794,167 680,230 566,167" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" />
+  <text x="680" y="161" text-anchor="middle" class="box-t" fill="#92400E">Online &amp;</text>
+  <text x="680" y="178" text-anchor="middle" class="box-t" fill="#92400E">Cloud Reachable?</text>
+
+  <!-- YES Branch (Right) -->
+  <line x1="794" y1="167" x2="848" y2="167" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-g)" />
+  <text x="821" y="156" text-anchor="middle" class="lbl" fill="#059669">YES</text>
+
+  <rect x="856" y="112" width="214" height="110" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" />
+  <rect x="856" y="112" width="214" height="28" rx="10" fill="#D1FAE5" />
+  <text x="963" y="130" text-anchor="middle" class="box-t" fill="#065F46">3A. Confirmed Cloud Sync</text>
+  <text x="870" y="158" class="box-b">Upsert / Delete pushed directly</text>
+  <text x="870" y="174" class="box-b">to Supabase PostgreSQL</text>
+  <text x="870" y="196" class="mono" fill="#047857">✓ Spinner stops</text>
+  <text x="870" y="211" class="mono" fill="#047857">✓ Green cloud toast shown</text>
+
+  <!-- NO Branch (Down) -->
+  <line x1="680" y1="230" x2="680" y2="274" stroke="#D97706" stroke-width="2.2" marker-end="url(#arr-a)" />
+  <text x="720" y="256" class="lbl" fill="#B45309">NO / Network Error</text>
+
+  <!-- Step 3B: Enqueue -->
+  <rect x="520" y="282" width="320" height="102" rx="12" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" />
+  <rect x="520" y="282" width="320" height="28" rx="10" fill="#FEF3C7" />
+  <text x="680" y="300" text-anchor="middle" class="box-t" fill="#92400E">3B. Enqueue in Persistent Dexie SyncQueue</text>
+  <text x="536" y="328" class="mono">SyncQueueRepository.enqueue({ entity, action,</text>
+  <text x="536" y="344" class="mono">  entityId, payload, description, status: 'pending' })</text>
+  <text x="536" y="366" class="box-b" fill="#B45309">✓ Survives app close • Header displays animated "[N Queued]" pill</text>
+
+  <!-- Step 4: Auto-Drain Triggers -->
+  <rect x="44" y="282" width="420" height="102" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="44" y="282" width="420" height="28" rx="10" fill="#F1F5F9" />
+  <text x="254" y="300" text-anchor="middle" class="box-t">4. Automatic &amp; Manual Drain Triggers</text>
+  <text x="60" y="326" class="box-b">• <tspan font-weight="700">OS Reconnect Event:</tspan> window.addEventListener('online')</text>
+  <text x="60" y="344" class="box-b">• <tspan font-weight="700">Pull-To-Refresh / Manual Button:</tspan> Drains queue BEFORE pull</text>
+  <text x="60" y="362" class="box-b">• <tspan font-weight="700">App Startup &amp; SyncQueueModal:</tspan> Manual "Sync Pending Now"</text>
+
+  <line x1="254" y1="384" x2="254" y2="424" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)" />
+  <line x1="680" y1="384" x2="680" y2="424" stroke="#059669" stroke-width="2" marker-end="url(#arr-g)" />
+
+  <!-- Step 5: FIFO Worker -->
+  <rect x="44" y="432" width="1026" height="82" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" />
+  <text x="64" y="458" class="box-t" fill="#065F46">5. processSyncQueue() — Ordered FIFO Cloud Reconciliation Worker</text>
+  <text x="64" y="480" class="box-b">Iterates pending items sequentially by primary id → Transitions status <tspan class="mono">'pending'</tspan> → <tspan class="mono">'syncing'</tspan> → Removes item on Supabase ACK (or marks <tspan class="mono">'failed'</tspan> with error text for retry).</text>
+  <text x="64" y="499" class="box-b">Once drained, executes <tspan class="mono">pullCloudDataIntoLocalCache()</tspan> with <tspan class="mono">[DELETED]</tspan> tombstone filtering so local cache stays 100% consistent across all devices.</text>
+</svg>

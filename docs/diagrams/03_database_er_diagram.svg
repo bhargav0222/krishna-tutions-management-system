@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" role="img" aria-label="Database Entity-Relationship Schema Blueprint">
+  <defs>
+    <style>
+      .h1 { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 800; font-size: 18px; fill: #FFFFFF; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 500; font-size: 12px; fill: #94A3B8; }
+      .tbl-h { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 800; font-size: 13px; fill: #FFFFFF; }
+      .col { font-family: 'Consolas', monospace; font-size: 11px; fill: #1E293B; }
+      .pk { font-weight: 700; fill: #B45309; }
+      .fk { font-weight: 700; fill: #1D4ED8; }
+      .rel { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 10.5px; fill: #475569; }
+    </style>
+    <marker id="rel-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <filter id="card-sh" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <rect width="1100" height="660" fill="#F8FAFC" rx="16" />
+  <rect x="24" y="20" width="1052" height="60" rx="12" fill="#0F172A" />
+  <text x="44" y="47" class="h1">PostgreSQL Cloud Schema + Client IndexedDB Entity Map</text>
+  <text x="44" y="67" class="sub">7 Relational Supabase Tables + Local Persistent SyncQueue • Foreign-Key Cascade Rules &amp; Composite Indices</text>
+
+  <!-- TABLE 1: STUDENTS (Center Hub) -->
+  <rect x="380" y="106" width="330" height="218" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" filter="url(#card-sh)" />
+  <rect x="380" y="106" width="330" height="32" rx="10" fill="#059669" />
+  <text x="396" y="127" class="tbl-h">students (Enrolled Directory Hub)</text>
+  <text x="396" y="158" class="col pk">PK id BIGSERIAL</text>
+  <text x="396" y="175" class="col">s_no INT • name TEXT • status</text>
+  <text x="396" y="192" class="col">parent_phone TEXT • student_phone TEXT</text>
+  <text x="396" y="209" class="col">class_name TEXT (indexed) • school_college</text>
+  <text x="396" y="226" class="col">area TEXT • monthly_fee NUMERIC(10,2)</text>
+  <text x="396" y="243" class="col">joined_date DATE • created_at TIMESTAMPTZ</text>
+  <rect x="392" y="256" width="306" height="54" rx="6" fill="#ECFDF5" />
+  <text x="402" y="274" class="col" fill="#065F46">IDX: (class_name, status)</text>
+  <text x="402" y="290" class="col" fill="#065F46">CASCADE: Deletes child attendance &amp; fees</text>
+  <text x="402" y="304" class="col" fill="#065F46">Soft-delete guard + typed confirmation</text>
+
+  <!-- TABLE 2: CALLS (Left Top) -->
+  <rect x="28" y="106" width="300" height="218" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5" filter="url(#card-sh)" />
+  <rect x="28" y="106" width="300" height="32" rx="10" fill="#D97706" />
+  <text x="44" y="127" class="tbl-h">calls (Admissions CRM Ledger)</text>
+  <text x="44" y="158" class="col pk">PK id BIGSERIAL</text>
+  <text x="44" y="175" class="col">s_no INT • date DATE • phone TEXT (idx)</text>
+  <text x="44" y="192" class="col">school_college TEXT • class_name TEXT</text>
+  <text x="44" y="209" class="col">area TEXT • joining_expectation TEXT</text>
+  <text x="44" y="226" class="col">followup_1 TEXT • followup_2 TEXT</text>
+  <text x="44" y="243" class="col">next_call_date DATE • status ENUM</text>
+  <rect x="40" y="256" width="276" height="54" rx="6" fill="#FFFBEB" />
+  <text x="50" y="274" class="col" fill="#92400E">Channels: call|on_site|justdial|ad</text>
+  <text x="50" y="290" class="col" fill="#92400E">1-Click Enroll promotes lead -&gt; student</text>
+  <text x="50" y="304" class="col" fill="#92400E">IDX: (next_call_date, status)</text>
+
+  <!-- Arrow Calls -> Students (Enrollment conversion) -->
+  <line x1="328" y1="190" x2="378" y2="190" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#rel-arr)" />
+  <text x="353" y="180" text-anchor="middle" class="rel">Enroll</text>
+
+  <!-- TABLE 3: TUTORS (Right Top) -->
+  <rect x="762" y="106" width="310" height="218" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" filter="url(#card-sh)" />
+  <rect x="762" y="106" width="310" height="32" rx="10" fill="#0284C7" />
+  <text x="778" y="127" class="tbl-h">tutors (Faculty &amp; Class Scopes)</text>
+  <text x="778" y="158" class="col pk">PK id BIGSERIAL</text>
+  <text x="778" y="175" class="col">name TEXT • username TEXT UNIQUE</text>
+  <text x="778" y="192" class="col">password_hash TEXT (PBKDF2 100k)</text>
+  <text x="778" y="209" class="col">password_salt TEXT (16-byte CSPRNG)</text>
+  <text x="778" y="226" class="col">assigned_classes TEXT[]</text>
+  <text x="778" y="243" class="col">phone TEXT • created_at TIMESTAMPTZ</text>
+  <rect x="774" y="256" width="286" height="54" rx="6" fill="#EFF6FF" />
+  <text x="784" y="274" class="col" fill="#1E40AF">Strict RBAC: Filters students &amp; logs</text>
+  <text x="784" y="290" class="col" fill="#1E40AF">strictly by assigned_classes array.</text>
+  <text x="784" y="304" class="col" fill="#1E40AF">Zero access to calls or fee tables.</text>
+
+  <!-- Arrow Tutors -> Students (Class Scope) -->
+  <line x1="762" y1="190" x2="712" y2="190" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#rel-arr)" />
+  <text x="737" y="180" text-anchor="middle" class="rel" fill="#0284C7">1:N Scope</text>
+
+  <!-- TABLE 4: ATTENDANCE (Bottom Left) -->
+  <rect x="28" y="384" width="310" height="176" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5" filter="url(#card-sh)" />
+  <rect x="28" y="384" width="310" height="32" rx="10" fill="#1E293B" />
+  <text x="44" y="405" class="tbl-h">attendance (1-Day Frozen Register)</text>
+  <text x="44" y="434" class="col pk">PK id BIGSERIAL</text>
+  <text x="44" y="451" class="col fk">FK student_id -&gt; students.id CASCADE</text>
+  <text x="44" y="468" class="col">date DATE • status ('present'|'absent')</text>
+  <text x="44" y="485" class="col">marked_by TEXT • timestamp TIMESTAMPTZ</text>
+  <rect x="40" y="498" width="286" height="48" rx="6" fill="#FEF2F2" />
+  <text x="50" y="516" class="col" fill="#991B1B">UNIQUE (date, student_id)</text>
+  <text x="50" y="534" class="col" fill="#991B1B">TRIGGER: Blocks UPDATE/DELETE if date &lt; TODAY</text>
+
+  <!-- TABLE 5: STUDY LOGS (Bottom Center) -->
+  <rect x="380" y="384" width="330" height="176" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5" filter="url(#card-sh)" />
+  <rect x="380" y="384" width="330" height="32" rx="10" fill="#7C3AED" />
+  <text x="396" y="405" class="tbl-h">study_logs (Curriculum &amp; Progress)</text>
+  <text x="396" y="434" class="col pk">PK id BIGSERIAL</text>
+  <text x="396" y="451" class="col fk">FK student_id -&gt; students.id SET NULL</text>
+  <text x="396" y="468" class="col">date DATE • faculty_name TEXT</text>
+  <text x="396" y="485" class="col">class_name TEXT • subject TEXT</text>
+  <text x="396" y="502" class="col">topics_covered TEXT • remarks TEXT</text>
+  <rect x="392" y="514" width="306" height="34" rx="6" fill="#F5F3FF" />
+  <text x="402" y="535" class="col" fill="#5B21B6">IDX: (date, class_name) • Catch-up edits allowed</text>
+
+  <!-- TABLE 6: FEES (Bottom Right) -->
+  <rect x="752" y="384" width="320" height="176" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5" filter="url(#card-sh)" />
+  <rect x="752" y="384" width="320" height="32" rx="10" fill="#047857" />
+  <text x="768" y="405" class="tbl-h">fees (Monthly Fee Ledger)</text>
+  <text x="768" y="434" class="col pk">PK id BIGSERIAL</text>
+  <text x="768" y="451" class="col fk">FK student_id -&gt; students.id CASCADE</text>
+  <text x="768" y="468" class="col">month TEXT ('YYYY-MM') • receipt_no</text>
+  <text x="768" y="485" class="col">amount_due • amount_paid • status ENUM</text>
+  <text x="768" y="502" class="col">payment_mode ('cash'|'upi'|'bank_transfer')</text>
+  <rect x="764" y="514" width="296" height="34" rx="6" fill="#ECFDF5" />
+  <text x="774" y="535" class="col" fill="#065F46">UNIQUE (student_id, month) • Director-Only</text>
+
+  <!-- Connecting FK lines from Students (y=324) to child tables (y=384) -->
+  <path d="M 440 324 L 440 354 L 183 354 L 183 382" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#rel-arr)" />
+  <line x1="545" y1="324" x2="545" y2="382" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#rel-arr)" />
+  <path d="M 650 324 L 650 354 L 912 354 L 912 382" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#rel-arr)" />
+  <text x="275" y="348" class="rel">1:N Cascade</text>
+  <text x="595" y="358" class="rel" fill="#7C3AED">1:N Set Null</text>
+  <text x="780" y="348" class="rel" fill="#059669">1:N Cascade</text>
+
+  <!-- BOTTOM STRIP: SETTINGS + CLIENT SYNC_QUEUE -->
+  <rect x="28" y="580" width="505" height="58" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" />
+  <text x="44" y="603" class="col" font-weight="700">settings (Cloud Table)</text>
+  <text x="44" y="622" class="col">tuition_name • owner_name • admin_pin_hash • admin_pin_salt • updated_at</text>
+
+  <rect x="556" y="580" width="516" height="58" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4" />
+  <text x="572" y="603" class="col" font-weight="700" fill="#92400E">syncQueue (Client IndexedDB v3 Only)</text>
+  <text x="572" y="622" class="col" fill="#78350F">++id • entity • action ('insert'|'update'|'delete') • status • payload • retry error</text>
+</svg>
